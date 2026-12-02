@@ -160,9 +160,9 @@ Example: `eos/logos/eosio.token_sys.png`
 
 Logo requirements:
 
-- PNG format with a valid filename (`{contract}_{symbol}.png`)
+- Decodable PNG file with a valid filename (`{contract}_{symbol}.png`)
 - Max 128 KB file size for listed tokens
-- Max 256px width or height when image dimensions are available
+- Max 256px width and height
 
 ## Adding a token
 
