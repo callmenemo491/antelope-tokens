@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "check:contracts": "tsx scripts/check-contracts.ts",
+    "report:pr": "tsx scripts/report-token-pr.ts",
     "sort": "tsx scripts/sort-tokens.ts",
     "test": "vitest run"
   },

@@ -179,6 +179,11 @@ Anyone with a GitHub account can contribute tokens through a pull request. You d
 
 Checks on pull requests from external contributors may wait for maintainer approval before running.
 
+The **Token changes** section of the Actions run summary lists metadata changes,
+shows before-and-after logo previews, and flags identity edits, identical logo
+files, and potentially confusing hostnames. Review the report before enabling
+auto-merge.
+
 ## Scripts
 
 ```bash
