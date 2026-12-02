@@ -199,3 +199,12 @@ npm run sort
 - `--dry-run` — preview changes without writing files
 
 RPC endpoints are configured in [`rpc.json`](rpc.json).
+
+## Weekly metadata audit
+
+**Audit token metadata** runs Mondays at 08:23 UTC and can also be run manually
+from Actions or locally with `npm run audit:metadata`. The run summary reports
+repeated broken website responses, cross-host redirects, and missing symbols on
+standard token contracts. RPC failures, nonstandard contracts, and responses
+such as rate limits are listed as inconclusive. A run fails when it finds issues
+and leaves token data available for maintainer review.
