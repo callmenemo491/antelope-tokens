@@ -160,9 +160,9 @@ Example: `eos/logos/eosio.token_sys.png`
 
 Logo requirements:
 
-- PNG format with a valid filename (`{contract}_{symbol}.png`)
+- Decodable PNG file with a valid filename (`{contract}_{symbol}.png`)
 - Max 128 KB file size for listed tokens
-- Max 256px width or height when image dimensions are available
+- Max 256px width and height
 
 ## Adding a token
 
@@ -179,6 +179,11 @@ Anyone with a GitHub account can contribute tokens through a pull request. You d
 
 Checks on pull requests from external contributors may wait for maintainer approval before running.
 
+The **Token changes** section of the Actions run summary lists metadata changes,
+shows before-and-after logo previews, and flags identity edits, identical logo
+files, and potentially confusing hostnames. Review the report before enabling
+auto-merge.
+
 ## Scripts
 
 ```bash
@@ -194,3 +199,12 @@ npm run sort
 - `--dry-run` — preview changes without writing files
 
 RPC endpoints are configured in [`rpc.json`](rpc.json).
+
+## Weekly metadata audit
+
+**Audit token metadata** runs Mondays at 08:23 UTC and can also be run manually
+from Actions or locally with `npm run audit:metadata`. The run summary reports
+repeated broken website responses, cross-host redirects, and missing symbols on
+standard token contracts. RPC failures, nonstandard contracts, and responses
+such as rate limits are listed as inconclusive. A run fails when it finds issues
+and leaves token data available for maintainer review.

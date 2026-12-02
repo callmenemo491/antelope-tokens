@@ -3,7 +3,9 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "audit:metadata": "tsx scripts/check-token-metadata.ts",
     "check:contracts": "tsx scripts/check-contracts.ts",
+    "report:pr": "tsx scripts/report-token-pr.ts",
     "sort": "tsx scripts/sort-tokens.ts",
     "test": "vitest run"
   },

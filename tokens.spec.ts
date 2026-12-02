@@ -169,7 +169,7 @@ for (const chain of CHAINS) {
     }
   });
 
-  test(`${chain} logos must be within size limits`, async () => {
+  test(`${chain} logos must be decodable PNGs within size limits`, async () => {
     const tokens = loadChainTokens(chain);
 
     for (const token of tokens) {
@@ -179,24 +179,27 @@ for (const chain of CHAINS) {
         "logos",
         logoFileName(token.contract, token.symbol),
       );
-      const { size } = fs.statSync(logoPath);
+      const file = fs.lstatSync(logoPath);
+      expect(file.isFile(), `${label} must be a regular file`).toBe(true);
+      const { size } = file;
 
       expect(size, `${label} file size`).toBeGreaterThan(0);
       expect(size, `${label} file size`).toBeLessThanOrEqual(MAX_LOGO_BYTES);
 
-      try {
-        const metadata = await sharp(logoPath).metadata();
-        if (metadata.width && metadata.height) {
-          const maxDimension = Math.max(metadata.width, metadata.height);
-          expect(maxDimension, `${label} dimensions`).toBeLessThanOrEqual(
-            MAX_LOGO_DIMENSION,
-          );
-        }
-      } catch {
-        // Logos without readable metadata are allowed when the filename is valid.
-      }
+      const image = sharp(logoPath, {
+        limitInputPixels: MAX_LOGO_DIMENSION ** 2,
+      });
+      const { format, width, height } = await image.metadata();
+      expect(format, `${label} image format`).toBe("png");
+      expect(Math.max(width, height), `${label} dimensions`).toBeLessThanOrEqual(
+        MAX_LOGO_DIMENSION,
+      );
+      await expect(
+        image.raw().toBuffer(),
+        `${label} pixel data`,
+      ).resolves.toBeInstanceOf(Buffer);
     }
-  });
+  }, 30_000);
 }
 
 test("schema validates social fields", () => {
@@ -288,13 +291,5 @@ test("index.json must list every chain and valid paths", () => {
     const paths = index.chains[chain as keyof typeof index.chains];
     expect(fs.existsSync(paths.tokens)).toBe(true);
     expect(fs.existsSync(paths.logos)).toBe(true);
-  }
-});
-
-test("logo files must be png", () => {
-  for (const chain of CHAINS) {
-    for (const file of loadChainLogos(chain)) {
-      expect(file.toLowerCase().endsWith(".png")).toBe(true);
-    }
   }
 });
