@@ -14,27 +14,33 @@
     "properties": {
       "symbol": {
         "type": "string",
+        "description": "Uppercase letters only, 1-7. No digits.",
         "minLength": 1,
         "maxLength": 7,
-        "pattern": "^[A-Z0-9]+$"
+        "pattern": "^[A-Z]{1,7}$"
       },
       "contract": {
         "type": "string",
+        "description": "Antelope account name: a-z, 1-5, dots as separators.",
         "minLength": 1,
         "maxLength": 12,
-        "pattern": "^[a-z1-5.]+$"
+        "pattern": "^(?!.*\\.\\.)[a-z](?:[a-z1-5.]{0,10}[a-z1-5])?$"
       },
       "name": {
         "type": "string",
-        "minLength": 1
+        "minLength": 1,
+        "maxLength": 64
       },
       "description": {
         "type": "string",
-        "minLength": 1
+        "minLength": 1,
+        "maxLength": 500
       },
       "website": {
         "type": "string",
-        "pattern": "^https?://.+[^/]$"
+        "description": "Absolute http(s) URL. Trailing slash is tolerated.",
+        "format": "uri",
+        "pattern": "^https?://[^\\s]+$"
       },
       "social": {
         "type": "object",
@@ -43,57 +49,79 @@
         "properties": {
           "coinmarketcap": {
             "type": "string",
+            "description": "CoinMarketCap slug, hyphen-joined lowercase segments",
             "minLength": 1,
-            "pattern": "^[A-Za-z0-9._-]+$"
+            "maxLength": 250,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
           },
           "coingecko": {
             "type": "string",
+            "description": "Single CoinGecko id.",
             "minLength": 1,
-            "pattern": "^[A-Za-z0-9._-]+$"
+            "maxLength": 250,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
           },
           "twitter": {
             "type": "string",
-            "minLength": 1,
+            "description": "X/Twitter handle without the @",
+            "minLength": 4,
+            "maxLength": 15,
             "pattern": "^[A-Za-z0-9_]+$"
           },
           "discord": {
             "type": "string",
+            "description": "Discord invite path without scheme, e.g. discord.gg/CODE or discord.com/invite/CODE",
             "minLength": 1,
-            "pattern": "^(discord\\.gg/[A-Za-z0-9-]+|discord\\.com/invite/[A-Za-z0-9-]+)$"
+            "maxLength": 51,
+            "pattern": "^(?:discord\\.gg|discord\\.com/invite)/[A-Za-z0-9-]{2,32}$"
           },
           "telegram": {
             "type": "string",
-            "minLength": 1,
-            "pattern": "^[A-Za-z0-9_]+$"
+            "description": "Telegram username without the @. No consecutive underscores.",
+            "minLength": 5,
+            "maxLength": 32,
+            "pattern": "^(?!.*__)[A-Za-z][A-Za-z0-9_]*[A-Za-z0-9]$"
           },
           "instagram": {
             "type": "string",
+            "description": "Instagram handle. No leading/trailing dot, no consecutive dots.",
             "minLength": 1,
-            "pattern": "^[A-Za-z0-9._]+$"
+            "maxLength": 30,
+            "pattern": "^(?!\\.)(?!.*\\.\\.)[A-Za-z0-9._]*[A-Za-z0-9_]$"
           },
           "medium": {
             "type": "string",
-            "minLength": 1,
-            "pattern": "^[A-Za-z0-9.-]+$"
+            "description": "Medium handle without the @",
+            "minLength": 3,
+            "maxLength": 40,
+            "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$"
           },
           "facebook": {
             "type": "string",
-            "minLength": 1,
-            "pattern": "^[A-Za-z0-9.]+$"
+            "description": "Facebook username; dot-separated alphanumeric segments",
+            "minLength": 5,
+            "maxLength": 50,
+            "pattern": "^[A-Za-z0-9]+(?:\\.[A-Za-z0-9]+)*$"
           },
           "youtube": {
             "type": "string",
-            "minLength": 1,
-            "pattern": "^[A-Za-z0-9._-]+$"
+            "description": "YouTube handle or UC channel ID, no @ and no URL",
+            "minLength": 3,
+            "maxLength": 30,
+            "pattern": "^(?:UC[A-Za-z0-9_-]{22}|[A-Za-z0-9][A-Za-z0-9._-]{1,28}[A-Za-z0-9_])$"
           },
           "wechat": {
             "type": "string",
-            "minLength": 1,
-            "pattern": "^[a-zA-Z0-9_-]+$"
+            "description": "WeChat ID, must start with a letter",
+            "minLength": 6,
+            "maxLength": 20,
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
           },
           "reddit": {
             "type": "string",
-            "minLength": 1,
+            "description": "Reddit username without the u/ prefix",
+            "minLength": 3,
+            "maxLength": 20,
             "pattern": "^[A-Za-z0-9_-]+$"
           }
         }
