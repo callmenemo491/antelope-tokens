@@ -10,7 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@wharfkit/antelope": "1.2.0"
+    "@wharfkit/antelope": "4.0.2"
   },
   "devDependencies": {
     "@types/node": "26.1.2",
